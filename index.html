@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Juan Villada — Cross-Platform Engineer</title>
+<meta name="description" content="iOS, Android & Web apps from a single Kotlin codebase. One team, half the cost, the same product everywhere." />
+
+<!-- ============================================================
+     EDIT BEFORE DEPLOYING — your links (search for "EDIT:")
+     - LinkedIn / Upwork / Contra URLs below in the nav + contact
+     - Email & GitHub are pre-filled (jvillad1@gmail.com / jvillad1)
+============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg:        #100e0b;
+    --bg-2:      #16130f;
+    --surface:   #1c1813;
+    --surface-2: #221d16;
+    --ink:       #f5efe3;
+    --ink-soft:  #cfc6b5;
+    --muted:     #978c79;
+    --line:      rgba(245,239,227,0.10);
+    --line-2:    rgba(245,239,227,0.16);
+    --accent:    #ff5e33;
+    --accent-2:  #ffa463;
+    --display: "Fraunces", Georgia, serif;
+    --body: "Hanken Grotesk", system-ui, sans-serif;
+    --mono: "JetBrains Mono", monospace;
+    --maxw: 1180px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* grain overlay */
+  body::after {
+    content:"";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection { background: var(--accent); color: #100e0b; }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+
+  .mono { font-family: var(--mono); }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content:"";
+    width: 28px; height: 1px;
+    background: var(--accent);
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    background: rgba(16,14,11,0.72);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+  .logo {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: -0.01em;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 34px; align-items: center; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--accent-2); }
+  .nav-cta {
+    border: 1px solid var(--line-2);
+    padding: 9px 18px;
+    border-radius: 100px;
+    transition: all .25s;
+  }
+  .nav-cta:hover { background: var(--accent); color: #100e0b !important; border-color: var(--accent); }
+  .nav-toggle { display:none; background:none; border:none; color:var(--ink); cursor:pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    padding: 92px 0 80px;
+    background:
+      radial-gradient(140% 90% at 85% -10%, rgba(255,94,51,0.13), transparent 55%),
+      radial-gradient(120% 80% at 0% 10%, rgba(255,164,99,0.06), transparent 50%);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 350;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 22px 0 0;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent-2);
+  }
+  .hero .lede {
+    color: var(--ink-soft);
+    font-size: clamp(17px, 1.5vw, 20px);
+    max-width: 30ch;
+    margin-top: 26px;
+  }
+  .hero-actions { display: flex; gap: 14px; margin-top: 38px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--mono);
+    font-size: 14px;
+    padding: 14px 26px;
+    border-radius: 100px;
+    transition: all .25s;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 9px;
+  }
+  .btn-primary { background: var(--accent); color: #100e0b; font-weight: 500; }
+  .btn-primary:hover { background: var(--accent-2); transform: translateY(-2px); }
+  .btn-ghost { border: 1px solid var(--line-2); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--accent-2); color: var(--accent-2); }
+
+  /* ---------- DIAGRAM ---------- */
+  .diagram {
+    position: relative;
+    aspect-ratio: 1 / 1.04;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background:
+      linear-gradient(180deg, var(--surface), var(--bg-2));
+    padding: 26px;
+    overflow: hidden;
+  }
+  .diagram-label {
+    position: absolute;
+    top: 18px; left: 20px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .diag-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: var(--mono);
+    font-size: 13px;
+    display: flex; align-items: center; gap: 9px;
+    white-space: nowrap;
+  }
+  .node-source {
+    left: 50%; top: 27%;
+    background: var(--accent);
+    color: #100e0b;
+    font-weight: 700;
+    box-shadow: 0 0 0 6px rgba(255,94,51,0.12), 0 14px 40px rgba(255,94,51,0.25);
+  }
+  .node-target {
+    background: var(--surface-2);
+    border: 1px solid var(--line-2);
+    color: var(--ink);
+  }
+  .node-target .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); }
+  .t-ios     { left: 24%; top: 74%; }
+  .t-android { left: 50%; top: 84%; }
+  .t-web     { left: 76%; top: 74%; }
+
+  .flow { stroke: var(--accent); stroke-width: 1.5; fill: none; opacity: 0.55;
+    stroke-dasharray: 5 7; animation: flow 1.4s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -24; } }
+
+  /* ---------- SECTION SHELL ---------- */
+  section { padding: 96px 0; }
+  .section-head { max-width: 640px; margin-bottom: 56px; }
+  .section-head h2 {
+    font-family: var(--display);
+    font-weight: 350;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-top: 18px;
+  }
+  .section-head p { color: var(--muted); margin-top: 16px; font-size: 18px; }
+
+  /* ---------- VALUE ---------- */
+  .value { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .value-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .value-cell { padding: 34px 30px; border-left: 1px solid var(--line); }
+  .value-cell:first-child { border-left: none; padding-left: 0; }
+  .value-cell .big {
+    font-family: var(--display);
+    font-size: 52px;
+    color: var(--accent-2);
+    line-height: 1;
+    font-weight: 300;
+  }
+  .value-cell h3 { font-size: 18px; margin: 16px 0 8px; font-weight: 600; }
+  .value-cell p { color: var(--muted); font-size: 15px; }
+
+  /* ---------- CASES ---------- */
+  .cases { display: grid; gap: 22px; }
+  .case {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 28px;
+    align-items: start;
+    padding: 34px 32px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    transition: all .3s;
+  }
+  .case:hover { border-color: var(--line-2); background: var(--surface-2); transform: translateX(4px); }
+  .case-num { font-family: var(--mono); color: var(--accent); font-size: 14px; padding-top: 6px; }
+  .case h3 { font-family: var(--display); font-weight: 400; font-size: 26px; letter-spacing: -0.01em; }
+  .case p { color: var(--ink-soft); margin-top: 10px; max-width: 60ch; }
+  .case-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em;
+    color: var(--muted); border: 1px solid var(--line); padding: 5px 11px; border-radius: 100px;
+  }
+  .case-platforms { display: flex; gap: 7px; padding-top: 8px; }
+  .chip {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 7px; background: rgba(255,94,51,0.1); color: var(--accent-2);
+  }
+
+  /* ---------- STACK ---------- */
+  .stack { background: var(--bg-2); border-top: 1px solid var(--line); }
+  .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .stack-item { background: var(--bg-2); padding: 26px 24px; }
+  .stack-item .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-2); }
+  .stack-item ul { list-style: none; margin-top: 14px; }
+  .stack-item li { color: var(--ink-soft); font-size: 15px; padding: 4px 0; }
+
+  /* ---------- CONTACT ---------- */
+  .contact { text-align: center; padding: 120px 0; background:
+      radial-gradient(120% 100% at 50% 120%, rgba(255,94,51,0.14), transparent 60%); }
+  .contact h2 {
+    font-family: var(--display); font-weight: 350; letter-spacing: -0.02em;
+    font-size: clamp(34px, 5.5vw, 64px); line-height: 1.04; max-width: 16ch; margin: 18px auto 0;
+  }
+  .contact h2 em { font-style: italic; color: var(--accent-2); }
+  .contact .links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  footer .mono { font-size: 12px; color: var(--muted); }
+
+  /* ---------- REVEAL ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+    .diagram { max-width: 420px; margin: 0 auto; width: 100%; }
+    .value-cols { grid-template-columns: 1fr; }
+    .value-cell { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-right: 0; }
+    .value-cell:first-child { border-top: none; }
+    .stack-grid { grid-template-columns: repeat(2, 1fr); }
+    .case { grid-template-columns: 1fr; gap: 8px; }
+    .case-platforms { padding-top: 4px; }
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .nav-links.open {
+      display: flex; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0;
+      background: var(--bg); padding: 24px 32px; gap: 20px; border-bottom: 1px solid var(--line);
+    }
+  }
+  @media (max-width: 540px) {
+    .wrap { padding: 0 22px; }
+    .stack-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flow { animation: none; }
+    .reveal { transition: none; opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">Juan <span>Villada</span></a>
+    <div class="nav-links" id="navlinks">
+      <a href="#value">Why KMP</a>
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="https://www.linkedin.com/in/juan-camilo-villada-ram%C3%ADrez-8a13231b/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#contact" class="nav-cta">Hire me</a>
+    </div>
+    <button class="nav-toggle" id="navtoggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Kotlin Multiplatform Engineer</span>
+      <h1>One codebase.<br>Every <em>platform</em>.</h1>
+      <p class="lede">I build iOS, Android &amp; Web apps from a single Kotlin codebase — one team, half the cost, the same product everywhere.</p>
+      <div class="hero-actions">
+        <!-- EDIT: email is pre-filled -->
+        <a class="btn btn-primary" href="mailto:jvillad1@gmail.com?subject=Project%20inquiry">Start a project →</a>
+        <a class="btn btn-ghost" href="#work">See the work</a>
+      </div>
+    </div>
+
+    <div class="diagram reveal">
+      <span class="diagram-label">build once → ship everywhere</span>
+      <svg class="diag-canvas" viewBox="0 0 400 416" preserveAspectRatio="none" aria-hidden="true">
+        <path class="flow" d="M200,128 C140,200 110,250 96,300" />
+        <path class="flow" d="M200,128 C200,210 200,250 200,344" />
+        <path class="flow" d="M200,128 C260,200 290,250 304,300" />
+      </svg>
+      <div class="node node-source">⬡ Kotlin · 1 codebase</div>
+      <div class="node node-target t-ios"><span class="dot"></span> iOS</div>
+      <div class="node node-target t-android"><span class="dot"></span> Android</div>
+      <div class="node node-target t-web"><span class="dot"></span> Web</div>
+    </div>
+  </div>
+</header>
+
+<section class="value" id="value">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The math</span>
+      <h2>Why pay for three teams when one codebase does the job?</h2>
+      <p>Most teams hire one Android dev, one iOS dev, then bolt on a web team — three codebases, three sets of bugs, three timelines. I build it once in Kotlin Multiplatform with Compose Multiplatform.</p>
+    </div>
+    <div class="value-cols reveal">
+      <div class="value-cell">
+        <div class="big">1</div>
+        <h3>Single source of truth</h3>
+        <p>Shared business logic &amp; UI across Android, iOS and Web. Fix a bug once, ship it everywhere.</p>
+      </div>
+      <div class="value-cell">
+        <div class="big">~50%</div>
+        <h3>Lower cost &amp; timeline</h3>
+        <p>One engineer, one codebase — instead of staffing and syncing parallel native teams.</p>
+      </div>
+      <div class="value-cell">
+        <div class="big">3+</div>
+        <h3>Platforms from day one</h3>
+        <p>Reach every user without tripling the budget — backend (Ktor) and AI integration included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Selected work</span>
+      <h2>Production apps, shipped.</h2>
+      <p>Real systems built end to end — mobile, web and backend.</p>
+    </div>
+
+    <div class="cases">
+      <article class="case reveal">
+        <div class="case-num">01</div>
+        <div>
+          <h3>Cross-platform consumer app</h3>
+          <p>A consumer product running on Android, Web and iOS from a shared Kotlin Multiplatform core, backed by a Ktor + PostgreSQL API. Compose Multiplatform UI shared across targets.</p>
+          <div class="case-tags">
+            <span class="tag">Kotlin Multiplatform</span>
+            <span class="tag">Compose Multiplatform</span>
+            <span class="tag">Ktor</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+        <div class="case-platforms">
+          <span class="chip">iOS</span><span class="chip">Android</span><span class="chip">Web</span>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case-num">02</div>
+        <div>
+          <h3>AI-powered product</h3>
+          <p>An end-to-end product integrating the Claude API across mobile and backend — JWT auth, a containerized PostgreSQL deployment, and a Ktor server deployed to the cloud (Railway).</p>
+          <div class="case-tags">
+            <span class="tag">Claude API / LLM</span>
+            <span class="tag">Ktor</span>
+            <span class="tag">JWT Auth</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Railway</span>
+          </div>
+        </div>
+        <div class="case-platforms">
+          <span class="chip">Mobile</span><span class="chip">Backend</span><span class="chip">AI</span>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case-num">03</div>
+        <div>
+          <h3>Production Android app</h3>
+          <p>A multi-flavor Android application built on Clean Architecture + MVVM, with screenshot testing (Paparazzi) and lint / static-analysis gates (ktlint, detekt) enforced in CI.</p>
+          <div class="case-tags">
+            <span class="tag">Android</span>
+            <span class="tag">Clean Architecture</span>
+            <span class="tag">MVVM</span>
+            <span class="tag">CI/CD</span>
+            <span class="tag">Screenshot tests</span>
+          </div>
+        </div>
+        <div class="case-platforms">
+          <span class="chip">Android</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="stack" id="stack">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Toolbox</span>
+      <h2>What I work with.</h2>
+    </div>
+    <div class="stack-grid reveal">
+      <div class="stack-item">
+        <div class="k">Shared</div>
+        <ul><li>Kotlin Multiplatform</li><li>Compose Multiplatform</li><li>Coroutines / Flow</li><li>SQLDelight</li></ul>
+      </div>
+      <div class="stack-item">
+        <div class="k">Mobile</div>
+        <ul><li>Android / Jetpack Compose</li><li>iOS (KMP)</li><li>Clean Architecture</li><li>MVVM</li></ul>
+      </div>
+      <div class="stack-item">
+        <div class="k">Backend</div>
+        <ul><li>Ktor</li><li>PostgreSQL</li><li>REST APIs</li><li>JWT Auth</li></ul>
+      </div>
+      <div class="stack-item">
+        <div class="k">Platform</div>
+        <ul><li>Claude API / LLM</li><li>Docker</li><li>Railway / Cloud Run</li><li>CI/CD · Gradle</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;">Available for freelance &amp; contract</span>
+    <h2>Need your product on <em>every</em> platform — without tripling the budget?</h2>
+    <div class="links">
+      <!-- EDIT: email pre-filled; LinkedIn + GitHub wired. Upwork/Contra commented out below — uncomment and paste your URL once the profile exists. -->
+      <a class="btn btn-primary" href="mailto:jvillad1@gmail.com?subject=Project%20inquiry">jvillad1@gmail.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/juan-camilo-villada-ram%C3%ADrez-8a13231b/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <!-- <a class="btn btn-ghost" href="PASTE_UPWORK_OR_CONTRA_URL" target="_blank" rel="noopener">Upwork ↗</a> -->
+      <a class="btn btn-ghost" href="https://github.com/jvillad1" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">© <span id="year"></span> Juan Villada</span>
+    <span class="mono">Built with Kotlin in mind ⬡</span>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // mobile nav
+  const toggle = document.getElementById('navtoggle');
+  const links = document.getElementById('navlinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.addEventListener('click', e => { if (e.target.tagName === 'A') links.classList.remove('open'); });
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4 * 0.07) + 's';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
